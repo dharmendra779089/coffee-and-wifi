@@ -1,0 +1,93 @@
+<!-- Inherit the base structure and template blocks from base.html -->
+{% extends 'base.html' %}
+
+<!-- Set a unique browser tab title specific to the cafe database listings screen -->
+{% block title %}Curated Cafe Directory - Coffee & Wifi{% endblock %}
+
+<!-- Inject our listings content into the main container block of the master layout -->
+{% block content %}
+<!-- Standard Bootstrap layout container with dynamic spacing for sizing alignment -->
+<div class="container py-5" id="cafes-page-container">
+  <!-- Center elements inside a single responsive row to maintain alignment on all views -->
+  <div class="row">
+    <!-- Occupy all 12 grid columns for maximum display density -->
+    <div class="col-sm-12">
+      <!-- Flexbox header grouping page titles with shortcut action button options -->
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center mb-4 gap-3">
+        <!-- Main title styled with Outfitters and an elegant icon representation -->
+        <h1 class="display-5 fw-bold page-title mb-0">☕ Curated Workspace Directory</h1>
+        <!-- Link shortcut directing user to the cafe creation submission form screen -->
+        <a href="{{ url_for('add_cafe') }}" class="btn btn-warning shadow-sm fw-bold px-4 py-2 hover-lift" id="add-cafe-btn">
+          <!-- Plus icon indicating addition action -->
+          <i class="fa-solid fa-circle-plus me-2"></i> Add Cafe
+        </a>
+      </div>
+      <!-- Wrap table grid in custom styled glassmorphic container to create shadow overlays -->
+      <div class="table-responsive glass-card shadow-lg p-3">
+        <!-- Start standard dark HTML table styled with Bootstrap table layout classes -->
+        <table class="table table-hover table-borderless align-middle mb-0" id="cafes-data-table">
+          <!-- Setup table column headers -->
+          <thead class="table-header-accent border-bottom">
+            <!-- Table row grouping all column header cells -->
+            <tr>
+              <!-- Loop over headers array parsed out from CSV file in backend -->
+              {% for header in headers %}
+              <!-- Table header cell scoped to columns, styled with bold text weights -->
+              <th scope="col" class="py-3 text-uppercase fs-7 tracking-wider text-secondary">{{ header }}</th>
+              <!-- End header iteration loop -->
+              {% endfor %}
+            </tr>
+          <!-- End table header block -->
+          </thead>
+          <!-- Setup body contents block containing cafe list row elements -->
+          <tbody>
+            <!-- Loop through each cafe row tuple elements in array passed from Flask view -->
+            {% for row in cafes %}
+            {% set row_index = loop.index %}
+            <!-- Define single table row wrapper -->
+            <tr class="table-row-hover">
+              <!-- Iterate through each data value column item within current row -->
+              {% for item in row %}
+                <!-- Check if field contains a protocol prefix indicating a map coordinate URL -->
+                {% if item[0:4] == "http" %}
+                <!-- Setup data cell styled with custom spacing -->
+                <td class="py-3">
+                  <!-- Anchor tag maps link button targeting new window tab frame -->
+                  <a href="{{ item }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-warning table-link-btn px-3 rounded-pill" id="map-link-{{ row_index }}-{{ loop.index }}">
+                    <!-- Maps position pin vector indicator icon -->
+                    <i class="fa-solid fa-map-location-dot me-1"></i> Maps Link
+                  </a>
+                </td>
+                <!-- If not a URL, check if column content represents a rating or cancel emoji -->
+                {% elif "☕" in item or "💪" in item or "🔌" in item or "✘" in item %}
+                <!-- Setup data cell containing rating representations -->
+                <td class="py-3">
+                  <!-- Render value within a warm pill badge styling system -->
+                  <span class="badge rounded-pill badge-rating px-3 py-2">{{ item }}</span>
+                </td>
+                <!-- Fallback condition for typical textual values like opening hours or names -->
+                {% else %}
+                <!-- Regular data cell containing standard textual values -->
+                <td class="py-3 text-light fw-medium">{{ item }}</td>
+                <!-- End the ternary conditional logic block -->
+                {% endif %}
+              <!-- End column data value loop -->
+              {% endfor %}
+            </tr>
+            <!-- End row iteration loop -->
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <!-- Back page helper button positioned bottom navigation area -->
+      <div class="mt-4">
+        <!-- Return back redirect route targeting main index home page screen -->
+        <a href="{{ url_for('home') }}" class="btn btn-outline-secondary btn-sm px-3 py-2 text-white border-secondary hover-lift" id="return-home-link">
+          <!-- Back navigation arrow direction indicator icon -->
+          <i class="fa-solid fa-arrow-left me-2"></i> Back to Homepage
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

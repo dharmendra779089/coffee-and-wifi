@@ -1,0 +1,37 @@
+<!-- Inherit the base styling configuration structures from master base.html -->
+{% extends 'base.html' %}
+<!-- Import the standard Bootstrap 5 form renderer macro from Bootstrap-Flask module -->
+{% from 'bootstrap5/form.html' import render_form %}
+
+<!-- Define the unique window title tab description for the cafe addition form screen -->
+{% block title %}Add A New Cafe Workspace - Coffee & Wifi{% endblock %}
+
+<!-- Inject form contents layout into the content block of the master base layout -->
+{% block content %}
+<!-- Standard Bootstrap layout container with top and bottom spacing settings -->
+<div class="container py-5" id="add-cafe-page-container">
+  <!-- Use a responsive row centered horizontally inside the container frame -->
+  <div class="row justify-content-center">
+    <!-- Restrict container grid columns size on medium viewport sizes and larger -->
+    <div class="col-sm-12 col-md-8 col-lg-6">
+      <!-- Premium glassmorphic card wrapping the form elements inside the viewport -->
+      <div class="glass-card p-4 p-md-5 shadow-lg border border-1 border-opacity-10" id="add-cafe-form-card">
+        <!-- Hot beverage mug symbol displaying dynamic text title alignments -->
+        <h1 class="display-6 fw-bold mb-4 page-title"><i class="fa-solid fa-square-plus me-2 text-warning"></i>Add Workspace</h1>
+        <!-- Descriptive instructional subtext providing user action guidelines -->
+        <p class="text-secondary mb-4">Fill out the details below to add a new study/work friendly cafe to our curated database.</p>
+        <!-- Execute WTForms render form macro helper utilizing custom non-validate validation -->
+        {{ render_form(form, novalidate=True) }}
+        <!-- Setup custom spacing navigation redirects bottom footer -->
+        <p class="space-above mt-4 mb-0 text-center">
+          <!-- Return hyperlink redirecting clients back to the directory listing table screen -->
+          <a href="{{ url_for('cafes') }}" class="btn btn-sm btn-outline-warning px-3 rounded-pill" id="see-all-cafes-link">
+            <!-- Icon reference back listing elements -->
+            <i class="fa-solid fa-circle-chevron-left me-2"></i>See All Cafes
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

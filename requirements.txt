@@ -1,0 +1,14 @@
+# Bootstrap_Flask provides integration of Bootstrap 5 CSS/JS resources and helpers into Flask templates.
+Bootstrap_Flask==2.2.0
+
+# Flask is the lightweight web application framework used to build our backend application routes.
+Flask==2.3.2
+
+# WTForms is an independent python library that handles HTML form field definitions and validation logic.
+WTForms==3.0.1
+
+# Flask_WTF wraps WTForms to provide seamless integration with Flask, including automatic CSRF token protection.
+Flask_WTF==1.2.1
+
+# Werkzeug is the WSGI web application library that provides routing, debugging, and HTTP utilities for Flask.
+Werkzeug==3.0.0

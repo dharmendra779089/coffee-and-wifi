@@ -1,0 +1,334 @@
+/* Custom variables defined at root level to maintain color harmony and consistency across the app */
+:root {
+  /* Rich deep dark brown-black tone for primary app background (roasted coffee theme) */
+  --bg-dark-color: #140e0a;
+  /* Creamy soft gold for highlights and accent elements */
+  --coffee-accent: #d4a373;
+  /* Soft warm white color for body text elements */
+  --text-light: #f4eae1;
+  /* Highly transparent dark overlay color for glassmorphism card components */
+  --card-bg-glass: rgba(30, 20, 15, 0.55);
+  /* Thin border decoration color with light coffee tint and opacity */
+  --border-glass: rgba(212, 163, 115, 0.18);
+  /* Premium golden yellow tone representing warnings and highlight labels */
+  --gold-accent: #ffc107;
+  /* Secondary font stack for readable, clean paragraph body texts */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  /* Primary custom font stack for display headers and titles */
+  --font-title: 'Outfit', sans-serif;
+}
+
+/* Establish root body elements, base configurations, and custom typography frameworks */
+body {
+  /* Set background color utilizing custom dark-brown variable */
+  background-color: var(--bg-dark-color);
+  /* Apply beautiful radial gradient simulating cozy coffee shop ambient lighting */
+  background-image: radial-gradient(circle at top, #2d1b10 0%, #0d0805 100%);
+  /* Assign warm white color for body paragraphs */
+  color: var(--text-light);
+  /* Specify default sans-serif font stack for standard texts */
+  font-family: var(--font-sans);
+  /* Enable smooth scrolling animations for internal page links */
+  scroll-behavior: smooth;
+  /* Ensure page contents take up full screen height constraints */
+  min-height: 100vh;
+}
+
+/* Overwrite generic anchor tag colors and apply elegant transition states */
+a {
+  /* Assign highlight golden brand accent color to link elements */
+  color: var(--gold-accent);
+  /* Remove browser default link underline decorations */
+  text-decoration: none;
+  /* Apply swift hover transition times for fluid state updates */
+  transition: all 0.2s ease-in-out;
+}
+
+/* Add hover changes for anchor elements */
+a:hover {
+  /* Brighten anchor highlights on mouse hover actions */
+  color: #ffe082;
+  /* Add subtle bottom underline on focus hover states */
+  text-decoration: none;
+}
+
+/* Page titles layout configurations using display headings */
+.page-title {
+  /* Specify primary display font for page titles */
+  font-family: var(--font-title);
+  /* Add text shadows to display headings for glowing visibility */
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  /* Highlight display text with warm gold hue variables */
+  color: var(--text-light);
+}
+
+/* Glassmorphism Navigation Bar container class definitions */
+#main-navbar {
+  /* Blur background components behind the navigation bar */
+  backdrop-filter: blur(12px);
+  /* Safe compatibility blur layer for Webkit engine browsers */
+  -webkit-backdrop-filter: blur(12px);
+  /* Set light semitransparent black background color overlays */
+  background-color: rgba(20, 14, 10, 0.7) !important;
+  /* Add crisp border separator below navigation container */
+  border-bottom: 1px solid var(--border-glass);
+  /* Set navbar height margins to align elements */
+  padding: 15px 0;
+}
+
+/* Custom styled navbar brand heading elements */
+#nav-brand {
+  /* Utilize primary title typography font style mapping */
+  font-family: var(--font-title);
+  /* Apply heavy bold font weight for brand presence */
+  font-weight: 800;
+  /* Set text font dimensions for logo highlights */
+  font-size: 1.5rem;
+  /* Set light color matching brand palettes */
+  color: #fff;
+  /* Add character letter spacings to the brand label */
+  letter-spacing: 0.5px;
+}
+
+/* Custom styled navigation menu link selectors */
+.navbar-nav .nav-link {
+  /* Establish slightly bold text representation weights */
+  font-weight: 500;
+  /* Provide spacing gaps between list items */
+  padding: 8px 16px !important;
+  /* Set soft white text color configurations */
+  color: rgba(244, 234, 225, 0.8) !important;
+}
+
+/* Highlight menu link selections during hover updates */
+.navbar-nav .nav-link:hover {
+  /* Switch text elements back to full white on hover */
+  color: #fff !important;
+  /* Slide link slightly upward to denote interaction */
+  transform: translateY(-1px);
+}
+
+/* Hero Section layout wrapper styling definitions */
+.hero-section {
+  /* Calculate viewport height boundaries subtracting navbar height */
+  min-height: calc(100vh - 78px);
+  /* Add responsive padding around container grid borders */
+  padding: 40px 20px;
+}
+
+/* Premium Glassmorphic card component layout structure */
+.glass-card {
+  /* Apply heavy blur overlays to design glass depth layering */
+  backdrop-filter: blur(20px);
+  /* Webkit engine filter compatibility fallback mapping */
+  -webkit-backdrop-filter: blur(20px);
+  /* Set background overlay using semi-transparent variables */
+  background-color: var(--card-bg-glass);
+  /* Add rounded corner structures to container components */
+  border-radius: 20px;
+  /* Define elegant thin borders with translucent gold tinting */
+  border: 1px solid var(--border-glass);
+  /* Generate soft dropshadow profiles below card containers */
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  /* Limit width boundaries of cards for centering display */
+  max-width: 800px;
+  /* Apply animation transition metrics for scaling states */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Accent decorative lines styled to separate typography levels */
+.divider-coffee {
+  /* Use gradient color bars separating textual layers */
+  background: linear-gradient(to right, transparent, var(--coffee-accent), transparent);
+  /* Set height density limits of divider line bars */
+  height: 2px;
+  /* Reset default border stylings of lines */
+  border: none;
+  /* Add outer margins spacing dividers from copy elements */
+  margin: 30px 0;
+}
+
+/* Hot beverage icon animation styles */
+.pulse-icon {
+  /* Run slow infinite keyframe loop animation definitions */
+  animation: pulse 3s infinite ease-in-out;
+}
+
+/* Hover lift transition utilities */
+.hover-lift {
+  /* Setup transition parameters mapping transform operations */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Execute mouse hover actions on lift items */
+.hover-lift:hover {
+  /* Displace active card slightly upwards on focus actions */
+  transform: translateY(-3px);
+  /* Elevate shadow effects to create dimensional height layers */
+  box-shadow: 0 8px 20px rgba(212, 163, 115, 0.2);
+}
+
+/* Modern Dark themed directories table styling configurations */
+.table {
+  /* Re-establish transparent background layers */
+  background-color: transparent !important;
+  /* Set font family properties matching tables layout */
+  font-family: var(--font-sans);
+}
+
+/* Styling table header row columns */
+.table-header-accent th {
+  /* Apply titles font family elements to headers */
+  font-family: var(--font-title);
+  /* Select slightly heavier weights mapping columns */
+  font-weight: 600;
+  /* Style secondary text color layouts */
+  color: var(--coffee-accent) !important;
+  /* Remove border structures beneath columns titles */
+  border-bottom: 2px solid var(--border-glass) !important;
+}
+
+/* Style normal table content grid fields */
+.table-row-hover {
+  /* Configure transition properties across cell records */
+  transition: background-color 0.2s ease;
+}
+
+/* Highlight table data rows during hovering operations */
+.table-row-hover:hover {
+  /* Apply warm coffee-hued overlay behind focused row listings */
+  background-color: rgba(212, 163, 115, 0.05) !important;
+}
+
+/* Glassmorphism custom styling for table data link buttons */
+.table-link-btn {
+  /* Configure transitions on rating buttons */
+  transition: all 0.2s ease;
+}
+
+/* Mouse hover transitions on map coordinates button elements */
+.table-link-btn:hover {
+  /* Fill link button with gold theme during hovering */
+  background-color: var(--gold-accent) !important;
+  /* Force dark contrast font colors inside maps links button */
+  color: #140e0a !important;
+}
+
+/* Premium rating pills badge container declarations */
+.badge-rating {
+  /* Apply dark transparent backgrounds inside rating badges */
+  background-color: rgba(20, 14, 10, 0.8) !important;
+  /* Render glowing border outlines around rating badges */
+  border: 1px solid var(--border-glass);
+  /* Set text color variables matching ratings metrics */
+  color: var(--gold-accent) !important;
+  /* Boost font sizing variables inside rating text badges */
+  font-size: 0.9rem !important;
+  /* Setup clean letter spacing values for display */
+  letter-spacing: 0.5px;
+}
+
+/* Custom styled inputs configurations to override default Bootstrap styles */
+.form-control, .form-select {
+  /* Use glass dark styling parameters inside user fields */
+  background-color: rgba(20, 14, 10, 0.6) !important;
+  /* Standardize thin border layouts across input forms */
+  border: 1px solid var(--border-glass) !important;
+  /* Assign light typography colors inside form fields */
+  color: #fff !important;
+  /* Add modern custom padding margins inside input components */
+  padding: 12px 16px !important;
+  /* Apply rounded border outlines around text boxes */
+  border-radius: 10px !important;
+  /* Implement transition timers on user form elements */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+/* Overwrite auto-fill inputs background overrides inside chrome */
+.form-control:-webkit-autofill {
+  /* Apply dark shadow colors to avoid bright input fills */
+  -webkit-box-shadow: 0 0 0px 1000px #24160d inset !important;
+  /* Set text fonts styling inside autocompleted boxes */
+  -webkit-text-fill-color: #fff !important;
+}
+
+/* Modify focused state borders on input controls */
+.form-control:focus, .form-select:focus {
+  /* Highlight borders with warning gold themes on active input */
+  border-color: var(--gold-accent) !important;
+  /* Apply glowing border shadow colors on current fields */
+  box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.25) !important;
+}
+
+/* Override labels typography alignments in WTForms containers */
+.form-label {
+  /* Select headers typeface configuration variables */
+  font-family: var(--font-title);
+  /* Set light grey accent text alignment colors */
+  color: var(--coffee-accent);
+  /* Apply bold weights to field title labels */
+  font-weight: 500;
+  /* Align margins below inputs labels descriptions */
+  margin-bottom: 8px;
+}
+
+/* Overwrite action button styling definitions inside WTForms forms */
+input[type="submit"], .btn-warning {
+  /* Assign solid warning gold color fills on action CTAs */
+  background-color: var(--gold-accent) !important;
+  /* Set clean border dimensions around warning buttons */
+  border: none !important;
+  /* Form font colors to deep dark brown to maintain contrast */
+  color: #140e0a !important;
+  /* Select titles font stack family for button texts */
+  font-family: var(--font-title);
+  /* Make button texts readable using bold weight configurations */
+  font-weight: 700 !important;
+  /* Add rounded edges matching button components */
+  border-radius: 10px !important;
+  /* Apply transition timers mapping button states */
+  transition: all 0.2s ease-in-out !important;
+}
+
+/* Custom transitions during hover on warning buttons */
+input[type="submit"]:hover, .btn-warning:hover {
+  /* Brighten button colors slightly on mouse hovers */
+  background-color: #ffe082 !important;
+  /* Apply translateY transforms to float buttons */
+  transform: translateY(-2px) !important;
+  /* Render glowing box shadows beneath warning buttons */
+  box-shadow: 0 5px 15px rgba(255, 193, 7, 0.4) !important;
+}
+
+/* General spacing properties utility class */
+.space-above {
+  /* Top margins padding spacing components vertically */
+  margin-top: 30px;
+}
+
+/* Infinite keyframes definition representing coffee aroma pulse animation */
+@keyframes pulse {
+  /* Define start state elements of pulse path */
+  0% {
+    /* Set identity transform parameters */
+    transform: scale(1);
+    /* Set high opacity margins at start */
+    opacity: 0.85;
+  }
+  /* Halfway state parameters of loop animation */
+  50% {
+    /* Scale graphic size slightly to expand outline */
+    transform: scale(1.08);
+    /* Highlight graphics color to full brightness */
+    opacity: 1;
+    /* Apply neon glow shadow behind beverage symbol */
+    filter: drop-shadow(0 0 10px rgba(255, 193, 7, 0.4));
+  }
+  /* Final state resetting loop to initial values */
+  100% {
+    /* Scale element back to identity constraints */
+    transform: scale(1);
+    /* Reset graphics transparency settings */
+    opacity: 0.85;
+  }
+}

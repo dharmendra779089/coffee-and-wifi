@@ -1,0 +1,36 @@
+<!-- Inherit the layout structure, meta tags, and scripts from our base master template -->
+{% extends 'base.html' %}
+
+<!-- Define a specific search engine optimized tab title for this landing page -->
+{% block title %}Coffee & Wifi - Find the Perfect Remote Workspace{% endblock %}
+
+<!-- Inject the homepage body structure inside the master content layout block -->
+{% block content %}
+<!-- Main hero section wrapper containing the central landing page items -->
+<div class="hero-section text-center d-flex align-items-center justify-content-center" id="homepage-hero">
+  <!-- Container component for centered padding and responsive layout guidelines -->
+  <div class="container">
+    <!-- Premium glassmorphic card to contain heading descriptions and key CTA links -->
+    <div class="glass-card p-5 mx-auto text-center" id="hero-glass-card">
+      <!-- Hot coffee logo overlay icon styled with animation -->
+      <div class="hero-icon-wrapper mb-4">
+        <i class="fa-solid fa-mug-hot fa-3x text-warning pulse-icon"></i>
+      </div>
+      <!-- Primary heading styled with Outfit font and glowing shadow borders -->
+      <h1 class="display-4 fw-extrabold mb-3">☕️ Coffee & Wifi 💻</h1>
+      <!-- Sub-headline describing the main service, utilizing Inter body typeface -->
+      <p class="lead text-light mb-4">Looking for a cafe to study or work remotely with reliable power and fast wifi?</p>
+      <!-- Horizontal layout divider element styled with a subtle coffee accent gradient -->
+      <hr class="my-4 divider-coffee" />
+      <!-- Descriptive paragraph detailing features provided by the platform -->
+      <p class="text-secondary mb-4">
+        We have curated a collection of top cafes complete with ratings on power outlet availability, wifi connection strength, and barista coffee quality.
+      </p>
+      <!-- Call to Action button linking directly to the cafe tables with smooth scaling animation -->
+      <a class="btn btn-warning btn-lg px-5 py-3 fw-bold shadow-lg" href="{{ url_for('cafes') }}" role="button" id="show-cafes-btn">
+        <i class="fa-solid fa-magnifying-glass me-2"></i> Show Me!
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

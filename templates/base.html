@@ -1,0 +1,86 @@
+<!-- Declare the document type as standard modern HTML5 to ensure proper rendering across browsers -->
+<!DOCTYPE html>
+<!-- Define the root element of the document and specify English as the primary language -->
+<html lang="en">
+  <!-- Begin the head section containing meta-information, links to styles, and scripts -->
+  <head>
+    <!-- Define the character encoding of the document to support UTF-8 (emojis, special characters) -->
+    <meta charset="UTF-8" />
+    <!-- Configure viewport settings to make the page mobile-responsive and scale correctly on all devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <!-- Provide a meta description for search engines to index, optimizing the site's SEO discoverability -->
+    {% block description %}
+    <meta name="description" content="Discover and share the best cafes for remote work. Check power socket availability, wifi speed, and coffee quality before you go." />
+    {% endblock %}
+    <!-- Declare a template block for page styles, enabling customization inside child template screens -->
+    {% block styles %}
+    <!-- Load the default Bootstrap-Flask CSS package stylesheets dynamically into the head section -->
+    {{ bootstrap.load_css() }}
+    <!-- Load Google Fonts for premium typography: Outfit (for headings) and Inter (for clean body text) -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;500;700&display=swap" />
+    <!-- Load Font Awesome stylesheet to display modern vector icons for UI enhancements -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- Link the custom styling system stylesheet to overwrite standard Bootstrap utility classes -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+    <!-- End the style template block -->
+    {% endblock %}
+    <!-- Set up a dynamic block for page titles so each rendered page has an optimized, unique browser tab title -->
+    <title>{% block title %}Coffee & Wifi{% endblock %}</title>
+  <!-- End the head section -->
+  </head>
+  <!-- Begin the body section representing the visible content area of our web application -->
+  <body>
+    <!-- Navigation Bar: A sticky, responsive glassmorphism header navigation for quick access -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-transparent sticky-top" id="main-navbar">
+      <!-- Container to center-align the navigation items horizontally with standard padding margins -->
+      <div class="container">
+        <!-- Brand logo displaying a hot mug coffee icon, routing back to the homepage endpoint -->
+        <a class="navbar-brand" href="{{ url_for('home') }}" id="nav-brand">
+          <!-- Hot mug icon with margin-end padding styled with an elegant amber-gold theme color -->
+          <i class="fa-solid fa-mug-hot me-2 text-warning"></i>
+          <!-- Custom-styled brand title text -->
+          <span>Coffee & Wifi</span>
+        </a>
+        <!-- Responsive hamburger button toggler for displaying links on smaller mobile devices -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation" id="navbar-toggle-btn">
+          <!-- Default CSS hamburger line icon for Bootstrap dark-themed navigation bars -->
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <!-- Collapsible container wrapping the menu link listing links for desktop or drawer modes -->
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <!-- Align navigation items to the right side of the navbar with margins -->
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <!-- Home menu navigation link -->
+            <li class="nav-item">
+              <!-- Homepage endpoint navigation link -->
+              <a class="nav-link" href="{{ url_for('home') }}" id="nav-home-link">
+                <!-- Home building icon inside the navigation link -->
+                <i class="fa-solid fa-house me-1"></i> Home
+              </a>
+            </li>
+            <!-- Cafes listing menu navigation link -->
+            <li class="nav-item">
+              <!-- Cafe list endpoint navigation link -->
+              <a class="nav-link" href="{{ url_for('cafes') }}" id="nav-cafes-link">
+                <!-- Bullet list icon inside the navigation link -->
+                <i class="fa-solid fa-list me-1"></i> All Cafes
+              </a>
+            </li>
+            <!-- Add Cafe submission form menu navigation link -->
+            <li class="nav-item">
+              <!-- Form input submission endpoint styled as a sleek gold outline button -->
+              <a class="nav-link btn btn-outline-warning btn-sm px-3 ms-lg-2 mt-2 mt-lg-0 text-white" href="{{ url_for('add_cafe') }}" id="nav-add-link">
+                <!-- Plus badge icon indicating addition action -->
+                <i class="fa-solid fa-plus me-1 text-warning"></i> Add Cafe
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- Define a main template block where child page layouts will inject their unique HTML content structures -->
+    {% block content %}{% endblock %}
+    <!-- Load the standard Bootstrap 5 Javascript libraries at the end of the body to support navbar collapses -->
+    {{ bootstrap.load_js() }}
+  </body>
+</html>
